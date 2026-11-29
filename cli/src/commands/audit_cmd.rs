@@ -106,7 +106,7 @@ fn export_bundle(name: &str, m: &Manifest, out_dir: PathBuf) -> Result<PathBuf> 
 
     let bundle_name = format!(
         "{name}-audit-{}.tar.gz",
-        chrono::Utc::now().format("%Y%m%dT%H%M%SZ")
+        jiff::Timestamp::now().strftime("%Y%m%dT%H%M%SZ")
     );
     let bundle_path = out_dir.join(bundle_name);
     let staging_str = staging.to_string_lossy().to_string();

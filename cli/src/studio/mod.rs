@@ -204,7 +204,7 @@ impl Host for Docker {
 
     fn author_spec(&self, project: &str, body: &str) -> Result<String> {
         let m = self.manifest(project)?;
-        let stamp = chrono::Local::now().format("%Y%m%d-%H%M%S");
+        let stamp = jiff::ZonedDateTime::now().strftime("%Y%m%d-%H%M%S");
         let dest = std::path::PathBuf::from(format!("{project}-{stamp}.recipe.md"));
         // Host-side: a plain file write on this machine. No `docker exec`,
         // no agent turn — the sandbox is never asked to write its own spec.

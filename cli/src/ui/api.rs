@@ -234,7 +234,7 @@ fn write_recipe(p: &str, b: &Value) -> Result<Value> {
         let scope_yaml: String = scope.iter().map(|s| format!("  - \"{s}\"\n")).collect();
         format!("---\nslug: {slug}\nscope:\n{scope_yaml}---\n\n{description}\n")
     };
-    let stamp = chrono::Local::now().format("%Y%m%d-%H%M%S");
+    let stamp = jiff::ZonedDateTime::now().strftime("%Y%m%d-%H%M%S");
     let dest = data::drafts_dir(&p)?.join(format!("{stamp}.recipe.md"));
     crate::session::emit_recipe(&dest, &text)?;
     Ok(json!({ "path": dest.display().to_string(), "text": text }))

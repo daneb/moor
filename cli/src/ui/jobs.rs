@@ -137,7 +137,7 @@ impl Job {
 }
 
 fn now() -> String {
-    chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true)
+    format!("{:.3}", jiff::Timestamp::now())
 }
 
 #[derive(Default)]
@@ -275,6 +275,16 @@ fn spawn_reader(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn now_is_rfc3339_utc_to_the_millisecond() {
+        // `2026-11-29T10:46:40.465Z`: what chrono's Millis/Z form wrote.
+        let ts = now();
+        assert_eq!(ts.len(), 24, "{ts}");
+        assert_eq!(&ts[19..20], ".", "{ts}");
+        assert!(ts.ends_with('Z'), "{ts}");
+        assert!(ts.parse::<jiff::Timestamp>().is_ok(), "{ts}");
+    }
 
     fn job(kind: &str) -> Job {
         Job {
