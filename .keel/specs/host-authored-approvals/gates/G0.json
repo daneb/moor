@@ -1,0 +1,90 @@
+{
+  "schema": "keel.gate/1",
+  "gate": "G0",
+  "run": "2026-11-21-000",
+  "spec": "host-authored-approvals",
+  "verdict": "pass",
+  "generated_at": "2026-11-21T18:53:41.569983+02:00",
+  "checks": [
+    {
+      "id": "schema",
+      "verdict": "pass",
+      "detail": "SPEC-0027 (keel.spec/1)"
+    },
+    {
+      "id": "criteria-present",
+      "verdict": "pass",
+      "detail": "10 criteria"
+    },
+    {
+      "id": "criterion-ids-unique",
+      "verdict": "pass",
+      "detail": "no duplicate ids"
+    },
+    {
+      "id": "no-placeholders",
+      "verdict": "pass",
+      "detail": "no unfilled scaffold text"
+    },
+    {
+      "id": "ears-conformance",
+      "verdict": "pass",
+      "detail": "10/10 conform (event-driven, ubiquitous)"
+    },
+    {
+      "id": "oracle-presence",
+      "verdict": "pass",
+      "detail": "10 oracles across 10 criteria"
+    },
+    {
+      "id": "oracle-wellformed",
+      "verdict": "pass",
+      "detail": "all oracles parse"
+    },
+    {
+      "id": "ambiguity",
+      "verdict": "pass",
+      "detail": "no ambiguous phrasing in criteria"
+    },
+    {
+      "id": "criterion-budget",
+      "verdict": "pass",
+      "detail": "10/10 criteria"
+    },
+    {
+      "id": "spec-length",
+      "verdict": "pass",
+      "detail": "139/250 lines"
+    },
+    {
+      "id": "scope-declared",
+      "verdict": "pass",
+      "detail": "11 glob(s): cli/src/approvals.rs, cli/src/main.rs, cli/src/paths.rs, cli/src/audit.rs, cli/src/commands/flow_cmd.rs, cli/src/commands/up.rs, cli/src/commands/selftest.rs, cli/templates/project.compose.yml.tmpl, images/base/Dockerfile, tests/e2e.sh, docs/THREAT-MODEL.md"
+    },
+    {
+      "id": "change-budget",
+      "verdict": "pass",
+      "detail": "650 lines of diff budgeted"
+    },
+    {
+      "id": "oracle-mix",
+      "verdict": "pass",
+      "detail": "10/10 runnable (3 cmd, 7 test)"
+    },
+    {
+      "id": "human-cost",
+      "verdict": "pass",
+      "detail": "0 human oracle(s), none load-bearing"
+    },
+    {
+      "id": "store-drift",
+      "verdict": "pass",
+      "detail": "4 projections current"
+    },
+    {
+      "id": "shared-stores",
+      "verdict": "pass",
+      "detail": "none configured"
+    }
+  ]
+}
