@@ -93,7 +93,7 @@ pub fn run(name: &str, run: Option<&str>, out: Option<PathBuf>) -> Result<()> {
     std::fs::create_dir_all(&out)?;
     let archive = out.join(format!(
         "moor-{name}-{}.tar.gz",
-        chrono::Utc::now().format("%Y%m%dT%H%M%SZ")
+        jiff::Timestamp::now().strftime("%Y%m%dT%H%M%SZ")
     ));
     export_to("docker", &export_args(&m, run), &chain, &archive)?;
     println!("{}", archive.display());

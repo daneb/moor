@@ -326,7 +326,7 @@ fn write_transcript(
         std::fs::create_dir_all(parent)?;
     }
     let line = json!({
-        "ts": chrono::Utc::now().to_rfc3339(),
+        "ts": jiff::Timestamp::now().display_with_offset(jiff::tz::Offset::UTC).to_string(),
         "role": role.as_str(),
         "prompt": audit::redact(prompt, secret_names),
         "response": audit::redact(response, secret_names),

@@ -182,7 +182,7 @@ pub fn attest(name: &str, m: &Manifest) -> Result<()> {
         "schema": POSTURE_SCHEMA,
         "runtime": "moor",
         "image_digest": container["Image"],
-        "attested_at": chrono::Utc::now().to_rfc3339(),
+        "attested_at": jiff::Timestamp::now().display_with_offset(jiff::tz::Offset::UTC).to_string(),
         "properties": derive(&container, &networks),
     });
     let text = serde_json::to_string_pretty(&doc)?;

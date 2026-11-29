@@ -177,7 +177,9 @@ fn append_entry(path: &Path, kind: &str, data: Value) -> Result<ChainEntry> {
         Some(e) => (e.seq + 1, e.hash),
         None => (1, GENESIS_HASH.to_string()),
     };
-    let ts = chrono::Utc::now().to_rfc3339();
+    let ts = jiff::Timestamp::now()
+        .display_with_offset(jiff::tz::Offset::UTC)
+        .to_string();
     let hash = compute_hash(&prev_hash, seq, &ts, kind, WRITER, &data);
     let entry = ChainEntry {
         schema: CHAIN_SCHEMA.to_string(),
@@ -654,7 +656,9 @@ mod tests {
         let forged = ChainEntry {
             schema: CHAIN_SCHEMA.to_string(),
             seq: 2,
-            ts: chrono::Utc::now().to_rfc3339(),
+            ts: jiff::Timestamp::now()
+                .display_with_offset(jiff::tz::Offset::UTC)
+                .to_string(),
             kind: "exec".to_string(),
             writer: WRITER.to_string(),
             data: json!({"argv": ["totally", "legitimate"]}),
@@ -790,7 +794,9 @@ mod tests {
         // separating newline, mimicking a non-atomic append.
         let e3 = {
             let seq = e2.seq + 1;
-            let ts = chrono::Utc::now().to_rfc3339();
+            let ts = jiff::Timestamp::now()
+                .display_with_offset(jiff::tz::Offset::UTC)
+                .to_string();
             let data = json!({"n": 3});
             let hash = compute_hash(&e2.hash, seq, &ts, "exec", WRITER, &data);
             ChainEntry {
