@@ -1,0 +1,5 @@
+{"schema":"keel.approval/1","stage":"spec","decision":"approved","artefact_hash":"8eb4225193c6cb318731a8070a618e6d93df50b8b933a381c09b03d63b0ba5b1","gate_verdict":"pass","by":"Dane Balia","at":"2026-11-30T06:09:47.872769+02:00"}
+{"schema":"keel.approval/1","stage":"plan","decision":"approved","artefact_hash":"874b983357d5a057f4afa9d47dd4205714407361a0a3248c5c56684a64320ae6","gate_verdict":"pass","by":"Dane Balia","at":"2026-11-30T06:29:03.300928+02:00"}
+{"schema":"keel.approval/1","stage":"spec","decision":"approved","artefact_hash":"90f04e233879e472fa40e170c1b88ad12608af40827289fd8573a08a2b58f15a","gate_verdict":"pass","by":"Dane Balia","at":"2026-11-30T06:54:20.384774+02:00"}
+{"schema":"keel.approval/1","stage":"review","decision":"approved","artefact_hash":"5508751f5c9bea307971065c9778b002d04b128abd4e4f792aa8d236a44af844","gate_verdict":"fail","by":"Dane Balia","at":"2026-11-30T06:55:15.808791+02:00"}
+{"schema":"keel.approval/1","stage":"merge","decision":"approved","artefact_hash":"116e9d486ee1b2b40c723fadcef225506fa30d744c13c3e63f23f64a27e4e2b6","gate_verdict":"fail","by":"Dane Balia","at":"2026-11-30T06:55:18.978701+02:00"}

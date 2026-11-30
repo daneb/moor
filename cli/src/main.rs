@@ -4,6 +4,7 @@ mod commands;
 mod compose;
 mod egress_log;
 mod guide;
+mod host_clone;
 mod manifest;
 mod paths;
 mod posture;
@@ -79,6 +80,17 @@ enum Command {
         /// confirmation). Ignored if it already has one.
         #[arg(long)]
         github: bool,
+    },
+    /// Make a clone on this Mac refuse commits and pushes, naming the
+    /// sandbox to work in instead. `moor import` does this for the clone it
+    /// copies; `--off` takes moor's hooks out again.
+    Guard {
+        #[arg(short = 'p', long = "project")]
+        project: Option<String>,
+        /// The clone to guard.
+        path: Option<PathBuf>,
+        #[arg(long)]
+        off: bool,
     },
     /// Start (or restart) a project's sandbox.
     Up { name: String },
@@ -389,6 +401,8 @@ fn main() {
         } => agent
             .parse::<manifest::Agent>()
             .and_then(|a| commands::import_cmd::run(&name, &from, image, a, github)),
+        Command::Guard { project, path, off } => commands::resolve_project_announced(project)
+            .and_then(|name| commands::guard_cmd::run(&name, path.as_deref(), off)),
         Command::Up { name } => commands::up::run(&name),
         Command::Down { name } => commands::down::run(&name),
         Command::Shell { name } => commands::shell::run(&name),
