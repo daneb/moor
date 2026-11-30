@@ -2,12 +2,14 @@
 id: SPEC-0027
 slug: host-authored-approvals
 schema: keel.spec/1
-status: draft
+status: approved
 scope:
 - cli/src/approvals.rs
 - cli/src/main.rs
 - cli/src/paths.rs
 - cli/src/audit.rs
+- cli/src/compose.rs
+- cli/src/commands/audit_cmd.rs
 - cli/src/commands/flow_cmd.rs
 - cli/src/commands/up.rs
 - cli/src/commands/selftest.rs
