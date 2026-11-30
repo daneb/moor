@@ -1,0 +1,3 @@
+{"schema":"keel.approval/1","stage":"spec","decision":"approved","artefact_hash":"a78bf01f0e87f93ac960627b2ed283d3c99fcc01c2ddb9c92e6924e3813a75a4","gate_verdict":"pass","by":"Dane Balia","at":"2026-11-30T06:09:39.797376+02:00"}
+{"schema":"keel.approval/1","stage":"spec","decision":"approved","artefact_hash":"e199088a3d3a8a3bf6af4b6786661d9a15799b3f594fdcd8dd63e523dad51c5c","gate_verdict":"pass","by":"Dane Balia","at":"2026-11-30T06:29:10.819264+02:00"}
+{"schema":"keel.approval/1","stage":"plan","decision":"approved","artefact_hash":"a6df5326f9dab24db755119935b7055c654ed4390e3eb487d26dd71a617614b9","gate_verdict":"fail","by":"Dane Balia","at":"2026-11-30T06:29:13.804442+02:00"}
