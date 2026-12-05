@@ -25,7 +25,7 @@ fn detect_image(from: &Path) -> &'static str {
 /// path) — moor's manifest only tracks a `github_repo` field
 /// specifically, so a non-GitHub remote is left for the operator to note
 /// themselves rather than guessed at.
-fn parse_github_repo_slug(url: &str) -> Option<String> {
+pub(crate) fn parse_github_repo_slug(url: &str) -> Option<String> {
     let url = url.trim().trim_end_matches(".git");
     let rest = url
         .strip_prefix("https://github.com/")
@@ -141,6 +141,23 @@ pub fn run(
             }
             Err(e) => println!("   note: could not set the workspace up automatically: {e}"),
         }
+    }
+
+    // The code now lives in the sandbox: mark the clone it came from, so a
+    // commit there is refused instead of quietly drifting (SPEC-0028).
+    match crate::host_clone::guard(&mut m, &from) {
+        Ok(skipped) => {
+            m.save(&paths::manifest_path(name)?)
+                .context("writing moor.yaml")?;
+            println!(
+                "==> {} now refuses commits and pushes; work happens in the sandbox",
+                from.display()
+            );
+            for line in crate::host_clone::describe_skipped(&skipped) {
+                println!("   note: {line}");
+            }
+        }
+        Err(e) => println!("   note: could not guard {}: {e}", from.display()),
     }
 
     println!(

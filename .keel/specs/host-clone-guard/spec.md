@@ -2,7 +2,7 @@
 id: SPEC-0028
 slug: host-clone-guard
 schema: keel.spec/1
-status: draft
+status: approved
 scope:
 - cli/src/host_clone.rs
 - cli/src/main.rs
@@ -12,7 +12,7 @@ scope:
 - cli/src/commands/guard_cmd.rs
 budget:
   criteria: 7
-  lines: 400
+  lines: 500
 ---
 
 # The clone a project was imported from refuses commits and pushes

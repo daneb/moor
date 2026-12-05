@@ -106,6 +106,10 @@ pub struct Manifest {
     pub agent: Agent,
     #[serde(default)]
     pub github_repo: Option<String>,
+    /// The clone `moor import` copied from, now guarded against commits
+    /// and pushes (see `host_clone`). Never mounted or read for code.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub host_clone: Option<std::path::PathBuf>,
     #[serde(default)]
     pub egress: Egress,
     #[serde(default = "Resources::default")]
@@ -148,6 +152,7 @@ impl Manifest {
             image: image.to_string(),
             agent: Agent::default(),
             github_repo: None,
+            host_clone: None,
             egress: Egress::default(),
             resources: Resources::default(),
             // Either credential authenticates Claude Code inside the
@@ -242,6 +247,23 @@ mod tests {
         for name in ["a", "sample-app", "my-project-2", "x1"] {
             assert!(validate_name(name).is_ok(), "expected '{name}' to be valid");
         }
+    }
+
+    #[test]
+    fn host_clone_is_recorded_and_optional() {
+        let loaded: Manifest = yaml_serde::from_str("name: x\nimage: moor/base:latest\n").unwrap();
+        assert!(loaded.host_clone.is_none());
+
+        let path = std::env::temp_dir().join(format!("moor-manifest-{}.yaml", std::process::id()));
+        let mut m = Manifest::new("x", "moor/base:latest");
+        m.host_clone = Some("/Users/someone/src/x".into());
+        m.save(&path).unwrap();
+        let back = Manifest::load(&path).unwrap();
+        let _ = std::fs::remove_file(&path);
+        assert_eq!(
+            back.host_clone.as_deref(),
+            Some(Path::new("/Users/someone/src/x"))
+        );
     }
 
     // --- agent-selection (SPEC-0010) ------------------------------------

@@ -1,10 +1,10 @@
 {
   "schema": "keel.gate/1",
   "gate": "G0",
-  "run": "2026-11-21-000",
+  "run": "2026-11-30-000",
   "spec": "host-authored-approvals",
   "verdict": "pass",
-  "generated_at": "2026-11-21T18:53:41.569983+02:00",
+  "generated_at": "2026-11-30T06:27:17.091541+02:00",
   "checks": [
     {
       "id": "schema",
@@ -54,12 +54,12 @@
     {
       "id": "spec-length",
       "verdict": "pass",
-      "detail": "139/250 lines"
+      "detail": "141/250 lines"
     },
     {
       "id": "scope-declared",
       "verdict": "pass",
-      "detail": "11 glob(s): cli/src/approvals.rs, cli/src/main.rs, cli/src/paths.rs, cli/src/audit.rs, cli/src/commands/flow_cmd.rs, cli/src/commands/up.rs, cli/src/commands/selftest.rs, cli/templates/project.compose.yml.tmpl, images/base/Dockerfile, tests/e2e.sh, docs/THREAT-MODEL.md"
+      "detail": "13 glob(s): cli/src/approvals.rs, cli/src/main.rs, cli/src/paths.rs, cli/src/audit.rs, cli/src/compose.rs, cli/src/commands/audit_cmd.rs, cli/src/commands/flow_cmd.rs, cli/src/commands/up.rs, cli/src/commands/selftest.rs, cli/templates/project.compose.yml.tmpl, images/base/Dockerfile, tests/e2e.sh, docs/THREAT-MODEL.md"
     },
     {
       "id": "change-budget",
